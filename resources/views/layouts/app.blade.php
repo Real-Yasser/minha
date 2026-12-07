@@ -15,7 +15,7 @@
     <meta name="theme-color" content="#0f5132">
     @yield('meta')
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
-    <link rel="stylesheet" href="{{ asset('css/minha.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/minha.css') }}?v={{ filemtime(public_path('css/minha.css')) }}">
 </head>
 <body>
 <a class="skip" href="#main">{{ __('Skip to content') }}</a>

@@ -1,1 +1,9 @@
-{}
+{
+  "level.bachelor": "Bachelor",
+  "level.master": "Master",
+  "level.phd": "PhD",
+  "level.other": "Other",
+  "status.pending": "Pending",
+  "status.approved": "Approved",
+  "status.rejected": "Rejected"
+}

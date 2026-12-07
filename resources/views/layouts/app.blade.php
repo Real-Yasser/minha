@@ -10,6 +10,7 @@
 <header class="nav">
     <a class="brand" href="{{ route('home') }}">Minha | {{ __('Scholarships') }}</a>
     <nav>
+        <a href="{{ route('scholarships.index') }}">{{ __('Scholarships') }}</a>
         @auth
             <a href="{{ route('dashboard') }}">{{ __('Dashboard') }}</a>
             @if(auth()->user()->isAdmin())
@@ -26,6 +27,7 @@
     </nav>
 </header>
 <main class="container">
+    @if(session('status'))<div class="card ok">{{ session('status') }}</div>@endif
     @yield('content')
 </main>
 <footer class="footer">{{ __('Information may change. Always check the official source before applying.') }}</footer>

@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->makeUser('Minha Admin', env('MINHA_ADMIN_EMAIL', 'admin@minha.test'), env('MINHA_ADMIN_PASSWORD'), User::ROLE_ADMIN);
         $this->makeUser('Demo Student', env('MINHA_DEMO_EMAIL', 'student@minha.test'), env('MINHA_DEMO_PASSWORD'), User::ROLE_STUDENT);
+        $this->call(ScholarshipSeeder::class);
     }
 
     private function makeUser(string $name, string $email, ?string $password, string $role): void

@@ -16,3 +16,15 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;b
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
 .grid h2{margin:0;font-size:2rem}
 .footer{text-align:center;color:#667085;font-size:.85rem;padding:24px}
+.ok{background:#e7f6ec;color:#0f5132}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
+.filters label{display:block;font-size:.9rem}
+.filters input[type=text],.filters input[type=search],.filters select,.form select,.form textarea,.form input[type=url],.form input[type=date]{width:100%;padding:9px;border:1px solid #c9ced6;border-radius:6px;font:inherit}
+.form textarea{min-height:90px}
+.badge{display:inline-block;background:#e7f6ec;color:#0f5132;border-radius:999px;padding:2px 10px;font-size:.8rem;margin-inline-end:6px}
+.badge.warn{background:#fff4e5;color:#8a4b00}.badge.bad{background:#fde8e8;color:#b42318}
+.table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+.table th,.table td{padding:10px;text-align:start;border-bottom:1px solid #eef0f3;vertical-align:top}
+.btn.small{padding:4px 10px;margin:0;font-size:.85rem}.btn.alt{background:#475467}.btn.danger{background:#b42318}
+.pagination{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0}
+dl.facts dt{font-weight:700;margin-top:10px}dl.facts dd{margin:0}

@@ -8,4 +8,5 @@
     <div class="card"><h2>{{ $pending }}</h2><p>{{ __('Pending review') }}</p></div>
     <div class="card"><h2>{{ $applications }}</h2><p>{{ __('Applications') }}</p></div>
 </div>
+<p><a class="btn" href="{{ route('admin.scholarships.index') }}">{{ __('Manage scholarships') }}</a></p>
 @endsection

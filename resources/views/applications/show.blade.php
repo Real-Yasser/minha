@@ -37,7 +37,7 @@
         </li>
     @endforeach
     </ul>
-    <p><a class="btn small alt" href="{{ route('applications.print', $application) }}">{{ __('Print checklist') }}</a></p>
+    <p><a class="btn small alt" href="{{ route('applications.print', $application) }}">{{ __('Print checklist') }}</a> <a class="btn small alt" href="{{ route('applications.calendar', $application) }}">{{ __('Add deadlines to calendar') }}</a></p>
     <form method="POST" action="{{ route('applications.items.store', $application) }}" class="form">@csrf
         <label>{{ __('Add a document') }}<input type="text" name="label" maxlength="150" required></label>
         @error('label')<p class="error" role="alert">{{ $message }}</p>@enderror

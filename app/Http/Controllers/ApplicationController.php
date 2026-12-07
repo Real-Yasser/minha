@@ -66,6 +66,30 @@ class ApplicationController extends Controller
         return view('applications.show', compact('application'));
     }
 
+    /** All-day calendar events for the dated deadlines. Estimated dates are labelled as estimated. */
+    public function calendar(Application $application)
+    {
+        $this->authorize('manage', $application);
+        $s = $application->scholarship()->with('deadlines')->first();
+        $esc = fn ($t) => str_replace(["\\", ';', ',', "\r", "\n"], ['\\\\', '\\;', '\\,', '', '\\n'], (string) $t);
+        $events = collect();
+        foreach ($s->deadlines->whereNotNull('due_on') as $d) {
+            $events->push(['uid' => 'd'.$d->id, 'date' => $d->due_on, 'title' => $d->label().' - '.$s->title().($d->is_estimated ? ' ('.__('estimated').')' : '')]);
+        }
+        if ($s->deadlines->whereNotNull('due_on')->isEmpty() && $s->deadline) {
+            $events->push(['uid' => 's'.$s->id, 'date' => $s->deadline, 'title' => __('Deadline').' - '.$s->title()]);
+        }
+        $out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Minha//Scholarship tracker//EN", "CALSCALE:GREGORIAN"];
+        foreach ($events as $e) {
+            array_push($out, "BEGIN:VEVENT", 'UID:minha-'.$application->id.'-'.$e['uid'].'@minha', 'DTSTAMP:'.now()->utc()->format('Ymd\THis\Z'),
+                'DTSTART;VALUE=DATE:'.$e['date']->format('Ymd'), 'DTEND;VALUE=DATE:'.$e['date']->copy()->addDay()->format('Ymd'),
+                'SUMMARY:'.$esc($e['title']), 'DESCRIPTION:'.$esc(__('Check the official source:').' '.$s->source_url), "END:VEVENT");
+        }
+        $out[] = "END:VCALENDAR";
+
+        return response(implode("\r\n", $out)."\r\n", 200, ['Content-Type' => 'text/calendar; charset=utf-8', 'Content-Disposition' => 'attachment; filename="minha-'.$application->id.'.ics"']);
+    }
+
     public function print(Application $application)
     {
         $this->authorize('manage', $application);

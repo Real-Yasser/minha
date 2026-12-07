@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('home', ['latest' => \App\Models\Scholarship::approved()->orderByDesc('last_verified_at')->limit(3)->get()]))->name('home');
 Route::get('/sitemap.xml', function () {
-    $rows = collect([['loc' => url('/'), 'mod' => null], ['loc' => route('scholarships.index'), 'mod' => null], ['loc' => route('privacy'), 'mod' => null]])
+    $rows = collect([['loc' => url('/'), 'mod' => null], ['loc' => route('scholarships.index'), 'mod' => null], ['loc' => route('privacy'), 'mod' => null], ['loc' => route('about'), 'mod' => null]])
         ->merge(\App\Models\Scholarship::approved()->get(['id', 'last_verified_at'])->map(fn ($s) => ['loc' => route('scholarships.show', $s->id), 'mod' => $s->last_verified_at?->format('Y-m-d')]));
     $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         .$rows->map(fn ($r) => '<url><loc>'.e($r['loc']).'</loc>'.($r['mod'] ? '<lastmod>'.$r['mod'].'</lastmod>' : '').'</url>')->implode('').'</urlset>';
@@ -35,6 +35,7 @@ Route::get('/robots.txt', function () {
 Route::get('/scholarships', [ScholarshipController::class, 'index'])->name('scholarships.index');
 Route::get('/scholarships/{scholarship}', [ScholarshipController::class, 'show'])->whereNumber('scholarship')->name('scholarships.show');
 Route::view('/privacy', 'privacy')->name('privacy');
+Route::view('/about', 'about')->name('about');
 Route::get('/lang/{locale}', [LocaleController::class, 'update'])->name('locale');
 
 Route::middleware('guest')->group(function () {
@@ -51,6 +52,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/applications', [ApplicationController::class, 'index'])->name('applications.index');
     Route::post('/applications', [ApplicationController::class, 'store'])->name('applications.store');
     Route::get('/applications/{application}', [ApplicationController::class, 'show'])->whereNumber('application')->name('applications.show');
+    Route::get('/applications/{application}/calendar.ics', [ApplicationController::class, 'calendar'])->whereNumber('application')->name('applications.calendar');
     Route::get('/applications/{application}/print', [ApplicationController::class, 'print'])->whereNumber('application')->name('applications.print');
     Route::put('/applications/{application}', [ApplicationController::class, 'update'])->name('applications.update');
     Route::delete('/applications/{application}', [ApplicationController::class, 'destroy'])->name('applications.destroy');

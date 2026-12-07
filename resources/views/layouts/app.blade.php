@@ -53,6 +53,6 @@
     @if(session('status'))<div class="card ok" role="status">{{ session('status') }}</div>@endif
     @yield('content')
 </main>
-<footer class="footer">{{ __('Information may change. Always check the official source before applying.') }} · <a href="{{ route('privacy') }}">{{ __('Privacy') }}</a></footer>
+<footer class="footer">{{ __('Information may change. Always check the official source before applying.') }} · <a href="{{ route('about') }}">{{ __('How we verify') }}</a> · <a href="{{ route('privacy') }}">{{ __('Privacy') }}</a></footer>
 </body>
 </html>

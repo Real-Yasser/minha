@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('title', __('Register'))
+@section('noindex', '1')
 @section('content')
 <form method="POST" action="{{ route('register') }}" class="card form">
     @csrf

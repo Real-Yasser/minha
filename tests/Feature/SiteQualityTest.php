@@ -39,7 +39,7 @@ class SiteQualityTest extends TestCase
         $x = $this->get('/sitemap.xml')->assertOk()->getContent();
         $this->assertStringContainsString('/scholarships/'.$ok->id, $x);
         $this->assertStringNotContainsString('/scholarships/'.$hidden->id.'<', $x);
-        $this->assertStringContainsString('Disallow: /admin', file_get_contents(public_path('robots.txt')));
+        $this->assertStringContainsString('Disallow: /admin', $this->get('/robots.txt')->getContent());
     }
 
     public function test_error_pages_use_site_layout_in_arabic(): void

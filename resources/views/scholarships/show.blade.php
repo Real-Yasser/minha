@@ -1,6 +1,12 @@
 @extends('layouts.app')
 @section('title', $scholarship->title())
 @section('description', \Illuminate\Support\Str::limit($scholarship->title().' - '.$scholarship->countryLabel().'. '.__('Official source and last verified date included.'), 155))
+@section('meta')
+@php
+    $ld = ['@'.'context' => 'https://schema.org', '@'.'type' => 'WebPage', 'name' => $scholarship->title(), 'url' => url()->current(), 'inLanguage' => app()->getLocale(), 'dateModified' => $scholarship->last_verified_at?->format('Y-m-d'), 'isBasedOn' => $scholarship->source_url];
+@endphp
+<script type="application/ld+json">{!! json_encode(array_filter($ld), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
+@endsection
 @section('content')
 <p><a href="{{ route('scholarships.index') }}">&larr; {{ __('Scholarships') }}</a></p>
 <article class="card">

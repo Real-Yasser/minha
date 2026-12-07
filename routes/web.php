@@ -16,13 +16,22 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('home', ['latest' => \App\Models\Scholarship::approved()->orderByDesc('last_verified_at')->limit(3)->get()]))->name('home');
 Route::get('/sitemap.xml', function () {
-    $urls = collect([url('/'), route('scholarships.index')])
-        ->merge(\App\Models\Scholarship::approved()->pluck('id')->map(fn ($id) => route('scholarships.show', $id)));
+    $rows = collect([['loc' => url('/'), 'mod' => null], ['loc' => route('scholarships.index'), 'mod' => null], ['loc' => route('privacy'), 'mod' => null]])
+        ->merge(\App\Models\Scholarship::approved()->get(['id', 'last_verified_at'])->map(fn ($s) => ['loc' => route('scholarships.show', $s->id), 'mod' => $s->last_verified_at?->format('Y-m-d')]));
     $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-        .$urls->map(fn ($u) => '<url><loc>'.e($u).'</loc></url>')->implode('').'</urlset>';
+        .$rows->map(fn ($r) => '<url><loc>'.e($r['loc']).'</loc>'.($r['mod'] ? '<lastmod>'.$r['mod'].'</lastmod>' : '').'</url>')->implode('').'</urlset>';
 
     return response($xml, 200, ['Content-Type' => 'application/xml']);
 })->name('sitemap');
+Route::get('/robots.txt', function () {
+    $body = "User-agent: *\n";
+    foreach (['/admin', '/dashboard', '/applications', '/profile', '/matches', '/notifications', '/submit', '/submissions', '/lang/'] as $d) {
+        $body .= "Disallow: $d\n";
+    }
+    $body .= "\nSitemap: ".route('sitemap')."\n";
+
+    return response($body, 200, ['Content-Type' => 'text/plain']);
+})->name('robots');
 Route::get('/scholarships', [ScholarshipController::class, 'index'])->name('scholarships.index');
 Route::get('/scholarships/{scholarship}', [ScholarshipController::class, 'show'])->whereNumber('scholarship')->name('scholarships.show');
 Route::view('/privacy', 'privacy')->name('privacy');

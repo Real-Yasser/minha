@@ -12,6 +12,12 @@
     <meta property="og:title" content="{{ $pt !== '' ? $pt : 'Minha' }}">
     <meta property="og:description" content="@yield('description', __('Find verified scholarships, follow deadlines and keep your documents ready. Free, Arabic and English.'))">
     <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('og.png') }}">
+    <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_AR' : 'en_US' }}">
+    <meta name="twitter:card" content="summary_large_image">
+    @if(trim($__env->yieldContent('noindex')) !== '' || auth()->check())
+    <meta name="robots" content="noindex, nofollow">
+    @endif
     <meta name="theme-color" content="#0f5132">
     @yield('meta')
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">

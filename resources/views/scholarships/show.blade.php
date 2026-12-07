@@ -20,4 +20,20 @@
         <dt>{{ __('Last verified') }}</dt><dd>{{ $scholarship->last_verified_at?->format('Y-m-d') ?? __('Not specified') }}</dd>
     </dl>
 </article>
+@if($scholarship->deadlines->isNotEmpty())
+<section class="card">
+    <h2>{{ __('Key dates') }}</h2>
+    <ul>
+    @foreach($scholarship->deadlines as $d)
+        <li><strong>{{ $d->label() }}</strong>:
+            {{ $d->due_on?->format('Y-m-d') ?? __('Date unknown') }}
+            @if($d->due_time){{ substr($d->due_time, 0, 5) }}@if($d->timezone) ({{ $d->timezone }})@endif @endif
+            @if($d->is_estimated)<span class="badge warn">{{ __('Estimated') }}</span>@endif
+            @if($d->dependsOn)<br><small>{{ __('Depends on') }}: {{ $d->dependsOn->label() }}</small>@endif
+            @if($d->note)<br><small>{{ $d->note }}</small>@endif
+        </li>
+    @endforeach
+    </ul>
+</section>
+@endif
 @endsection

@@ -30,15 +30,21 @@ class ScholarshipRequest extends FormRequest
             'language_rules' => ['nullable', 'string', 'max:2000'],
             'source_url' => ['required', 'url:http,https', 'max:500'],
             'last_verified_at' => ['nullable', 'date', 'before_or_equal:today'],
+            'covers_tuition' => ['nullable', Rule::in(['', '0', '1'])],
+            'covers_stipend' => ['nullable', Rule::in(['', '0', '1'])],
+            'covers_housing' => ['nullable', Rule::in(['', '0', '1'])],
+            'covers_flights' => ['nullable', Rule::in(['', '0', '1'])],
         ];
     }
 
-    /** Validated data with the four coverage checkboxes normalised to booleans. */
+    /** Validated data with the four funding fields as true / false / null (unknown). */
     public function payload(): array
     {
         $data = $this->validated();
         foreach (['covers_tuition', 'covers_stipend', 'covers_housing', 'covers_flights'] as $flag) {
-            $data[$flag] = $this->boolean($flag);
+            // '' or missing = unknown (null), never silently turned into "no"
+            $v = $this->input($flag);
+            $data[$flag] = ($v === null || $v === '') ? null : $v === '1';
         }
 
         return $data;

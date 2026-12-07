@@ -23,6 +23,7 @@ class Scholarship extends Model
     protected function casts(): array
     {
         return [
+            // true = covered, false = stated as not covered, null = unknown
             'covers_tuition' => 'boolean',
             'covers_stipend' => 'boolean',
             'covers_housing' => 'boolean',
@@ -40,6 +41,11 @@ class Scholarship extends Model
     public function submitter(): BelongsTo
     {
         return $this->belongsTo(User::class, 'submitted_by');
+    }
+
+    public function deadlines(): HasMany
+    {
+        return $this->hasMany(ScholarshipDeadline::class)->orderByRaw('due_on IS NULL')->orderBy('due_on')->orderBy('id');
     }
 
     public function applications(): HasMany

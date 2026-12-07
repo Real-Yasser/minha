@@ -35,7 +35,6 @@
   "Living stipend": "مصروف معيشة",
   "Housing": "السكن",
   "Flights": "تذاكر السفر",
-  "Coverage not specified": "التغطية غير محددة",
   "Deadline": "آخر موعد",
   "Closed": "مغلقة",
   "Not specified": "غير محدد",
@@ -74,5 +73,12 @@
   "status.approved": "معتمدة",
   "status.rejected": "مرفوضة",
   "Previous": "السابق",
-  "Next": "التالي"
+  "Next": "التالي",
+  "Unknown": "غير معروف",
+  "Not covered": "غير مغطى",
+  "Covered": "مغطى",
+  "Key dates": "مواعيد مهمة",
+  "Date unknown": "التاريخ غير معروف",
+  "Estimated": "تقديري",
+  "Depends on": "يعتمد على"
 }

@@ -18,11 +18,16 @@
         <label>{{ __($label) }}<textarea name="{{ $name }}">{{ $field($name) }}</textarea></label>
         @error($name)<p class="error">{{ $message }}</p>@enderror
     @endforeach
-    <div>
-        @foreach(['covers_tuition' => 'Tuition', 'covers_stipend' => 'Living stipend', 'covers_housing' => 'Housing', 'covers_flights' => 'Flights'] as $name => $label)
-            <label class="check"><input type="checkbox" name="{{ $name }}" value="1" @checked(old($name, $scholarship->{$name}))> {{ __($label) }}</label>
-        @endforeach
-    </div>
+    @foreach(['covers_tuition' => 'Tuition', 'covers_stipend' => 'Living stipend', 'covers_housing' => 'Housing', 'covers_flights' => 'Flights'] as $name => $label)
+        @php $cur = old($name, $scholarship->{$name} === null ? '' : ($scholarship->{$name} ? '1' : '0')); @endphp
+        <label>{{ __($label) }}
+            <select name="{{ $name }}">
+                <option value="" @selected($cur === '')>{{ __('Unknown') }}</option>
+                <option value="1" @selected($cur === '1')>{{ __('Covered') }}</option>
+                <option value="0" @selected($cur === '0')>{{ __('Not covered') }}</option>
+            </select></label>
+        @error($name)<p class="error">{{ $message }}</p>@enderror
+    @endforeach
     <label>{{ __('Deadline') }}<input type="date" name="deadline" value="{{ $field('deadline') }}"></label>
     @error('deadline')<p class="error">{{ $message }}</p>@enderror
     <label>{{ __('Official source') }}<input type="url" name="source_url" value="{{ $field('source_url') }}" required></label>

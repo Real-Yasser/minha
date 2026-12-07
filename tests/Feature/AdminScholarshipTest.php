@@ -15,7 +15,7 @@ class AdminScholarshipTest extends TestCase
     {
         return array_merge([
             'title_en' => 'New Award', 'title_ar' => 'منحة جديدة', 'country' => 'Italy', 'level' => 'master',
-            'source_url' => 'https://example.org/new', 'covers_tuition' => '1', 'deadline' => '2027-02-01',
+            'source_url' => 'https://example.org/new', 'covers_tuition' => '1', 'covers_stipend' => '0', 'deadline' => '2027-02-01',
             'last_verified_at' => '2026-12-01',
         ], $o);
     }
@@ -44,7 +44,9 @@ class AdminScholarshipTest extends TestCase
         $this->assertSame('approved', $s->status);
         $this->assertSame($admin->id, $s->submitted_by);
         $this->assertTrue($s->covers_tuition);
-        $this->assertFalse($s->covers_stipend);
+        $this->assertFalse($s->covers_stipend);        // explicit "No"
+        $this->assertNull($s->covers_housing);         // not given = unknown, not "No"
+        $this->assertNull($s->covers_flights);
     }
 
     public function test_status_cannot_be_injected_through_create_or_update(): void
@@ -75,11 +77,25 @@ class AdminScholarshipTest extends TestCase
         $this->actingAs(User::factory()->admin()->create());
         $s = Scholarship::factory()->create(['covers_tuition' => true, 'covers_stipend' => true]);
 
-        $this->put("/admin/scholarships/{$s->id}", $this->valid(['title_en' => 'Renamed', 'covers_stipend' => '1', 'covers_tuition' => null]))->assertRedirect('/admin/scholarships');
+        $this->put("/admin/scholarships/{$s->id}", $this->valid(['title_en' => 'Renamed', 'covers_stipend' => '1', 'covers_tuition' => '0']))->assertRedirect('/admin/scholarships');
         $s->refresh();
         $this->assertSame('Renamed', $s->title_en);
         $this->assertFalse($s->covers_tuition);
         $this->assertTrue($s->covers_stipend);
+    }
+
+    public function test_invalid_coverage_value_rejected(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        $this->post('/admin/scholarships', $this->valid(['covers_housing' => 'maybe']))->assertSessionHasErrors('covers_housing');
+    }
+
+    public function test_unknown_can_be_restored_on_edit(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        $s = Scholarship::factory()->create(['covers_housing' => false]);
+        $this->put("/admin/scholarships/{$s->id}", $this->valid(['covers_housing' => '']));
+        $this->assertNull($s->fresh()->covers_housing);
     }
 
     public function test_moderation_and_delete(): void

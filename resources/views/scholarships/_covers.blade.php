@@ -1,6 +1,6 @@
 @foreach(['tuition' => 'Tuition', 'stipend' => 'Living stipend', 'housing' => 'Housing', 'flights' => 'Flights'] as $key => $label)
-    @if($scholarship->{'covers_'.$key})<span class="badge">{{ __($label) }}</span>@endif
+    @php $v = $scholarship->{'covers_'.$key}; @endphp
+    @if($v === true)<span class="badge">{{ __($label) }}</span>
+    @elseif($v === false)<span class="badge bad">{{ __($label) }}: {{ __('Not covered') }}</span>
+    @else<span class="badge warn">{{ __($label) }}: {{ __('Unknown') }}</span>@endif
 @endforeach
-@unless($scholarship->covers_tuition || $scholarship->covers_stipend || $scholarship->covers_housing || $scholarship->covers_flights)
-    <span class="badge warn">{{ __('Coverage not specified') }}</span>
-@endunless

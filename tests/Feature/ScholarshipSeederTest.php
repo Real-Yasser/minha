@@ -37,6 +37,33 @@ class ScholarshipSeederTest extends TestCase
         $this->get("/scholarships/{$first->id}")->assertOk()->assertSee($first->source_url);
     }
 
+    public function test_unknown_is_kept_unknown_and_milestones_link_up(): void
+    {
+        $this->seed(ScholarshipSeeder::class);
+        $hu = Scholarship::where('source_url', 'https://stipendiumhungaricum.hu/')->firstOrFail();
+        $this->assertNull($hu->covers_stipend);   // page does not say: unknown, not "no"
+        $this->assertTrue($hu->covers_tuition);
+
+        $sh = Scholarship::where('source_url', 'like', '%sheffield%')->firstOrFail();
+        $apply = $sh->deadlines()->where('type', 'application')->firstOrFail();
+        $this->assertSame('Europe/London', $apply->timezone);
+        $this->assertSame('offer_required', $apply->dependsOn->type);
+        $this->assertTrue($sh->deadlines()->where('type', 'application_opens')->first()->is_estimated);
+
+        $this->seed(ScholarshipSeeder::class); // idempotent for milestones too
+        $this->assertSame(5, $sh->deadlines()->count());
+    }
+
+    public function test_detail_page_shows_unknown_and_key_dates(): void
+    {
+        $this->seed(ScholarshipSeeder::class);
+        $hu = Scholarship::where('source_url', 'https://stipendiumhungaricum.hu/')->firstOrFail();
+        $this->get('/lang/en');
+        $this->get("/scholarships/{$hu->id}")->assertOk()->assertSee('Living stipend: Unknown')->assertSee('Key dates')->assertSee('Date unknown');
+        $sh = Scholarship::where('source_url', 'like', '%sheffield%')->firstOrFail();
+        $this->get("/scholarships/{$sh->id}")->assertSee('Europe/London')->assertSee('Estimated')->assertSee('Depends on');
+    }
+
     public function test_pagination_shows_second_page(): void
     {
         $this->get('/lang/en');

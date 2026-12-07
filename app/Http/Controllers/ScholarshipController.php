@@ -62,6 +62,8 @@ class ScholarshipController extends Controller
     {
         abort_unless($scholarship->status === Scholarship::STATUS_APPROVED, 404);
 
+        $scholarship->load('deadlines.dependsOn');
+
         return view('scholarships.show', compact('scholarship'));
     }
 }

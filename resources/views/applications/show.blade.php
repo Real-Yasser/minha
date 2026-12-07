@@ -17,9 +17,9 @@
         @csrf @method('PUT')
         <label>{{ __('Status') }}
             <select name="status">@foreach(\App\Models\Application::STATUSES as $st)<option value="{{ $st }}" @selected(old('status', $application->status) === $st)>{{ __('appstatus.'.$st) }}</option>@endforeach</select></label>
-        @error('status')<p class="error">{{ $message }}</p>@enderror
+        @error('status')<p class="error" role="alert">{{ $message }}</p>@enderror
         <label>{{ __('Notes') }}<textarea name="notes">{{ old('notes', $application->notes) }}</textarea></label>
-        @error('notes')<p class="error">{{ $message }}</p>@enderror
+        @error('notes')<p class="error" role="alert">{{ $message }}</p>@enderror
         <button class="btn" type="submit">{{ __('Save') }}</button>
     </form>
 </div>
@@ -40,7 +40,7 @@
     <p><a class="btn small alt" href="{{ route('applications.print', $application) }}">{{ __('Print checklist') }}</a></p>
     <form method="POST" action="{{ route('applications.items.store', $application) }}" class="form">@csrf
         <label>{{ __('Add a document') }}<input type="text" name="label" maxlength="150" required></label>
-        @error('label')<p class="error">{{ $message }}</p>@enderror
+        @error('label')<p class="error" role="alert">{{ $message }}</p>@enderror
         <button class="btn" type="submit">{{ __('Add') }}</button>
     </form>
 </div>

@@ -12,11 +12,11 @@
     @if($desc)<p>{{ $desc }}</p>@endif
     <dl class="facts">
         <dt>{{ __('Country') }}</dt><dd>{{ $scholarship->countryLabel() }}</dd>
-        <dt>{{ __('Level') }}</dt><dd>{{ __('level.'.$scholarship->level) }}@if($scholarship->field) · {{ $scholarship->field }}@endif</dd>
+        <dt>{{ __('Level') }}</dt><dd>{{ __('level.'.$scholarship->level) }}@if($scholarship->field) · {!! lt($scholarship->field) !!}@endif</dd>
         <dt>{{ __('Deadline') }}</dt><dd><bdi dir="ltr">{{ $scholarship->deadline?->format('Y-m-d') ?? __('Not specified') }}</bdi>
             @if($scholarship->deadline?->isPast())<span class="badge bad">{{ __('Closed') }}</span>@endif</dd>
-        @if($scholarship->nationality_rules)<dt>{{ __('Nationality rules') }}</dt><dd>{{ $scholarship->nationality_rules }}</dd>@endif
-        @if($scholarship->language_rules)<dt>{{ __('Language requirements') }}</dt><dd>{{ $scholarship->language_rules }}</dd>@endif
+        @if($scholarship->nationality_rules)<dt>{{ __('Nationality rules') }}</dt><dd>{!! lt($scholarship->nationality_rules) !!}</dd>@endif
+        @if($scholarship->language_rules)<dt>{{ __('Language requirements') }}</dt><dd>{!! lt($scholarship->language_rules) !!}</dd>@endif
         <dt>{{ __('Official source') }}</dt><dd><a href="{{ $scholarship->source_url }}" rel="noopener noreferrer nofollow" target="_blank"><bdi dir="ltr">{{ $scholarship->source_url }}</bdi></a></dd>
         <dt>{{ __('Last verified') }}</dt><dd><bdi dir="ltr">{{ $scholarship->last_verified_at?->format('Y-m-d') ?? __('Not specified') }}</bdi>
             @if($scholarship->isStale())<span class="badge warn">{{ __('Not checked for over 6 months. Confirm on the official source.') }}</span>@endif</dd>
@@ -32,7 +32,7 @@
             <form method="POST" action="{{ route('scholarships.report', $scholarship) }}" class="form">@csrf
                 <label for="rm">{{ __('What is wrong?') }}</label>
                 <textarea id="rm" name="message" required minlength="5" maxlength="500"></textarea>
-                @error('message')<p class="error">{{ $message }}</p>@enderror
+                @error('message')<p class="error" role="alert">{{ $message }}</p>@enderror
                 <button class="btn alt" type="submit">{{ __('Send report') }}</button>
             </form></details>
     @else

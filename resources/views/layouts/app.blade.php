@@ -21,30 +21,30 @@
 <a class="skip" href="#main">{{ __('Skip to content') }}</a>
 <header class="nav">
     <a class="brand" href="{{ route('home') }}">Minha | {{ __('Scholarships') }}</a>
-    <nav>
-        <a href="{{ route('scholarships.index') }}">{{ __('Scholarships') }}</a>
+    <nav aria-label="{{ __('Main menu') }}">
+        <a href="{{ route('scholarships.index') }}" @if(request()->routeIs('scholarships.index')) aria-current="page" @endif>{{ __('Scholarships') }}</a>
         @auth
             @php $unread = \App\Models\AppNotification::where('user_id', auth()->id())->whereNull('read_at')->count(); @endphp
-            <a href="{{ route('dashboard') }}">{{ __('Dashboard') }}</a>
-            <a href="{{ route('applications.index') }}">{{ __('My applications') }}</a>
-            @unless(auth()->user()->isAdmin())<a href="{{ route('matches.index') }}">{{ __('My matches') }}</a>@endunless
-            <a href="{{ route('notifications.index') }}">{{ __('Notifications') }}@if($unread) <span class="badge bad">{{ $unread }}</span>@endif</a>
+            <a href="{{ route('dashboard') }}" @if(request()->routeIs('dashboard')) aria-current="page" @endif>{{ __('Dashboard') }}</a>
+            <a href="{{ route('applications.index') }}" @if(request()->routeIs('applications.index')) aria-current="page" @endif>{{ __('My applications') }}</a>
+            @unless(auth()->user()->isAdmin())<a href="{{ route('matches.index') }}" @if(request()->routeIs('matches.index')) aria-current="page" @endif>{{ __('My matches') }}</a>@endunless
+            <a href="{{ route('notifications.index') }}" @if(request()->routeIs('notifications.index')) aria-current="page" @endif>{{ __('Notifications') }}@if($unread) <span class="badge bad">{{ $unread }}</span>@endif</a>
             @if(auth()->user()->isAdmin())
-                <a href="{{ route('admin.dashboard') }}">{{ __('Admin') }}</a>
+                <a href="{{ route('admin.dashboard') }}" @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif>{{ __('Admin') }}</a>
             @endif
-            <a href="{{ route('password.edit') }}">{{ __('Change password') }}</a>
+            <a href="{{ route('password.edit') }}" @if(request()->routeIs('password.edit')) aria-current="page" @endif>{{ __('Change password') }}</a>
             <form method="POST" action="{{ route('logout') }}" class="inline">@csrf
                 <button type="submit" class="link">{{ __('Log out') }}</button>
             </form>
         @else
-            <a href="{{ route('login') }}">{{ __('Log in') }}</a>
-            <a href="{{ route('register') }}">{{ __('Register') }}</a>
+            <a href="{{ route('login') }}" @if(request()->routeIs('login')) aria-current="page" @endif>{{ __('Log in') }}</a>
+            <a href="{{ route('register') }}" @if(request()->routeIs('register')) aria-current="page" @endif>{{ __('Register') }}</a>
         @endauth
         <a href="{{ route('locale', app()->getLocale() === 'ar' ? 'en' : 'ar') }}">{{ app()->getLocale() === 'ar' ? 'English' : 'العربية' }}</a>
     </nav>
 </header>
 <main id="main" class="container" tabindex="-1">
-    @if(session('status'))<div class="card ok">{{ session('status') }}</div>@endif
+    @if(session('status'))<div class="card ok" role="status">{{ session('status') }}</div>@endif
     @yield('content')
 </main>
 <footer class="footer">{{ __('Information may change. Always check the official source before applying.') }} · <a href="{{ route('privacy') }}">{{ __('Privacy') }}</a></footer>

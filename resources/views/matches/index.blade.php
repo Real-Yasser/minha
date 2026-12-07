@@ -16,7 +16,7 @@
                     <li class="r-{{ $reason['status'] }}">{{ ['ok' => '✓', 'fail' => '✗', 'unknown' => '?', 'gap' => '!'][$reason['status']] }} {{ $reason['text'] }}</li>
                 @endforeach
             </ul>
-            @if($row['scholarship']->nationality_rules)<p><small><strong>{{ __('Nationality rules') }}:</strong> <bdi>{{ $row['scholarship']->nationality_rules }}</bdi></small></p>@endif
+            @if($row['scholarship']->nationality_rules)<p><small><strong>{{ __('Nationality rules') }}:</strong> {!! lt($row['scholarship']->nationality_rules) !!}</small></p>@endif
         </article>
     @empty
         <p class="muted">{{ __('None.') }}</p>

@@ -17,7 +17,7 @@
     <label class="muted" for="p{{ $u->id }}"><small>{{ __('Leave empty to generate one') }}</small></label><br>
     <input id="p{{ $u->id }}" type="text" name="password" autocomplete="off" dir="ltr" maxlength="72">
     <button class="btn small" type="submit" onclick="return confirm('{{ __('Change this student password and sign them out?') }}')">{{ __('Change') }}</button>
-    @error('password')<span class="error">{{ $message }}</span>@enderror</form></td></tr>
+    @error('password')<span class="error" role="alert">{{ $message }}</span>@enderror</form></td></tr>
 @empty<tr><td colspan="3" class="muted">{{ __('No data yet') }}</td></tr>
 @endforelse
 </table>

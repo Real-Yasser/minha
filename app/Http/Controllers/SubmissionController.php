@@ -39,7 +39,7 @@ class SubmissionController extends Controller
 
         // Same official page already listed (any status): do not create a duplicate.
         $norm = rtrim(strtolower($data['source_url']), '/');
-        if (Scholarship::whereRaw("lower(rtrim(source_url, '/')) = ?", [$norm])->exists()) {
+        if (Scholarship::pluck('source_url')->contains(fn ($u) => rtrim(strtolower((string) $u), '/') === $norm)) {
             return back()->withInput()->withErrors(['source_url' => __('This official page is already in the list or waiting for review.')]);
         }
 

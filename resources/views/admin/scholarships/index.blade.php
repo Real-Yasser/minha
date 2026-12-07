@@ -10,7 +10,7 @@
     <tr><th>{{ __('Title') }}</th><th>{{ __('Country') }}</th><th>{{ __('Deadline') }}</th><th>{{ __('Status') }}</th><th></th></tr>
     @forelse($scholarships as $s)
         <tr>
-            <td>{{ $s->title() }}</td><td>{{ $s->country }}</td><td><bdi dir=\"ltr\">{{ $s->deadline?->format('Y-m-d') }}</bdi></td>
+            <td>{{ $s->title() }}</td><td>{{ $s->countryLabel() }}</td><td><bdi dir=\"ltr\">{{ $s->deadline?->format('Y-m-d') }}</bdi></td>
             <td>{{ __('status.'.$s->status) }}</td>
             <td>
                 <a class="btn small" href="{{ route('admin.scholarships.edit', $s) }}">{{ __('Edit') }}</a>

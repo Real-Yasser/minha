@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ScholarshipRequest;
+use App\Models\AppNotification;
 use App\Models\Scholarship;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -58,8 +59,22 @@ class ScholarshipController extends Controller
     public function setStatus(Request $request, Scholarship $scholarship): RedirectResponse
     {
         $data = $request->validate(['status' => ['required', 'in:approved,rejected,pending']]);
+        $previous = $scholarship->status;
         $scholarship->status = $data['status'];
         $scholarship->save();
+
+        // tell the student who submitted it, once per decision change
+        if ($scholarship->submitted_by && $previous !== $data['status'] && in_array($data['status'], ['approved', 'rejected'], true)
+            && $scholarship->submitted_by !== $request->user()->id) {
+            $ok = $data['status'] === 'approved';
+            $n = new AppNotification([
+                'message_en' => ($ok ? 'Your submission was approved: ' : 'Your submission was not approved: ').$scholarship->title_en,
+                'message_ar' => ($ok ? 'تمت الموافقة على مشاركتك: ' : 'لم تتم الموافقة على مشاركتك: ').($scholarship->title_ar ?: $scholarship->title_en),
+            ]);
+            $n->user_id = $scholarship->submitted_by;
+            $n->key = "sub{$scholarship->id}:{$data['status']}:".now()->timestamp;
+            $n->save();
+        }
 
         return back()->with('status', __('Saved.'));
     }

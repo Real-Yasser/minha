@@ -29,6 +29,10 @@ class Scholarship extends Model
             'covers_housing' => 'boolean',
             'covers_flights' => 'boolean',
             'deadline' => 'date',
+            'eligible_nationalities' => 'array',
+            'min_average_percent' => 'decimal:2',
+            'requires_english_proof' => 'boolean',
+            'accepts_moi' => 'boolean',
             'last_verified_at' => 'date',
         ];
     }
@@ -51,6 +55,11 @@ class Scholarship extends Model
     public function applications(): HasMany
     {
         return $this->hasMany(Application::class);
+    }
+
+    public function countryLabel(): string
+    {
+        return \App\Support\Countries::label($this->country) ?? '';
     }
 
     /** Title in the current app locale, falling back to the other language. */

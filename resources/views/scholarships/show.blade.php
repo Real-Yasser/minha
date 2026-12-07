@@ -10,7 +10,7 @@
     <p>@include('scholarships._covers', ['scholarship' => $scholarship])</p>
     @if($desc)<p>{{ $desc }}</p>@endif
     <dl class="facts">
-        <dt>{{ __('Country') }}</dt><dd>{{ $scholarship->country }}</dd>
+        <dt>{{ __('Country') }}</dt><dd>{{ $scholarship->countryLabel() }}</dd>
         <dt>{{ __('Level') }}</dt><dd>{{ __('level.'.$scholarship->level) }}@if($scholarship->field) · {{ $scholarship->field }}@endif</dd>
         <dt>{{ __('Deadline') }}</dt><dd><bdi dir=\"ltr\">{{ $scholarship->deadline?->format('Y-m-d') ?? __('Not specified') }}</bdi>
             @if($scholarship->deadline?->isPast())<span class="badge bad">{{ __('Closed') }}</span>@endif</dd>

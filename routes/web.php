@@ -7,6 +7,9 @@ use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Admin\ScholarshipController as AdminScholarshipController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\MatchController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SubmissionController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ScholarshipController;
 use Illuminate\Support\Facades\Route;
@@ -35,6 +38,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/applications/{application}/items', [ApplicationController::class, 'addItem'])->name('applications.items.store');
     Route::patch('/applications/{application}/items/{item}', [ApplicationController::class, 'toggleItem'])->name('applications.items.toggle');
     Route::delete('/applications/{application}/items/{item}', [ApplicationController::class, 'deleteItem'])->name('applications.items.destroy');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::get('/matches', [MatchController::class, 'index'])->name('matches.index');
+    Route::get('/submissions', [SubmissionController::class, 'index'])->name('submissions.index');
+    Route::get('/submit', [SubmissionController::class, 'create'])->name('submissions.create');
+    Route::post('/submit', [SubmissionController::class, 'store'])->middleware('throttle:10,60')->name('submissions.store');
 
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('/notifications/read', [NotificationController::class, 'readAll'])->name('notifications.read');

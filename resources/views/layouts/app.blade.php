@@ -15,6 +15,7 @@
             @php $unread = \App\Models\AppNotification::where('user_id', auth()->id())->whereNull('read_at')->count(); @endphp
             <a href="{{ route('dashboard') }}">{{ __('Dashboard') }}</a>
             <a href="{{ route('applications.index') }}">{{ __('My applications') }}</a>
+            @unless(auth()->user()->isAdmin())<a href="{{ route('matches.index') }}">{{ __('My matches') }}</a>@endunless
             <a href="{{ route('notifications.index') }}">{{ __('Notifications') }}@if($unread) <span class="badge bad">{{ $unread }}</span>@endif</a>
             @if(auth()->user()->isAdmin())
                 <a href="{{ route('admin.dashboard') }}">{{ __('Admin') }}</a>

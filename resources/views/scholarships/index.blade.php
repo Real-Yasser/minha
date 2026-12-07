@@ -6,7 +6,7 @@
     <label>{{ __('Search') }}<input type="search" name="q" value="{{ request('q') }}" maxlength="100"></label>
     <label>{{ __('Country') }}
         <select name="country"><option value="">{{ __('All') }}</option>
-            @foreach($countries as $c)<option value="{{ $c }}" @selected(request('country') === $c)>{{ $c }}</option>@endforeach
+            @foreach($countries as $c)<option value="{{ $c }}" @selected(request('country') === $c)>{{ \App\Support\Countries::label($c) }}</option>@endforeach
         </select></label>
     <label>{{ __('Level') }}
         <select name="level"><option value="">{{ __('All') }}</option>
@@ -25,7 +25,7 @@
     <article class="card">
         <h2><a href="{{ route('scholarships.show', $scholarship) }}">{{ $scholarship->title() }}</a></h2>
         @php $prov = app()->getLocale() === 'ar' ? ($scholarship->provider_ar ?: $scholarship->provider_en) : ($scholarship->provider_en ?: $scholarship->provider_ar); @endphp
-        <p>@if($prov){{ $prov }} · @endif{{ $scholarship->country }} · {{ __('level.'.$scholarship->level) }}
+        <p>@if($prov){{ $prov }} · @endif{{ $scholarship->countryLabel() }} · {{ __('level.'.$scholarship->level) }}
             @if($scholarship->deadline) · {{ __('Deadline') }}: <bdi dir=\"ltr\">{{ $scholarship->deadline->format('Y-m-d') }}</bdi>
                 @if($scholarship->deadline->isPast())<span class="badge bad">{{ __('Closed') }}</span>@endif
             @endif</p>

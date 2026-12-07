@@ -22,8 +22,8 @@ Laravel 13 (PHP 8.3+), MySQL in production (SQLite locally and in tests), Blade,
 | 1 | Data model, auth, roles (admin/student), AR/EN with RTL, base layout, tests | Done |
 | 2 | Scholarship directory with filters (country, level, field, coverage, deadline, nationality/language rules), admin CRUD | Done |
 | 3 | Per-user application tracker: status board, document checklist, deadline countdown, in-site notifications | Done |
-| 4 | Rule-based eligibility matcher, user-submitted scholarships with admin moderation queue, AR/EN polish | Next |
-| 5 | Admin dashboard charts, PDF export of checklist with QR, full expert-style test pass, deploy, README, LinkedIn post | |
+| 4 | Rule-based eligibility matcher, user-submitted scholarships with admin moderation queue, AR/EN polish | Done |
+| 5 | Admin dashboard charts, PDF export of checklist with QR, full expert-style test pass, deploy, README, LinkedIn post | Next |
 
 ## Phase 1 data model
 

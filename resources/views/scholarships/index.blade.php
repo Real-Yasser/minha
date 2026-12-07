@@ -26,7 +26,7 @@
         <h2><a href="{{ route('scholarships.show', $scholarship) }}">{{ $scholarship->title() }}</a></h2>
         @php $prov = app()->getLocale() === 'ar' ? ($scholarship->provider_ar ?: $scholarship->provider_en) : ($scholarship->provider_en ?: $scholarship->provider_ar); @endphp
         <p>@if($prov){{ $prov }} · @endif{{ $scholarship->countryLabel() }} · {{ __('level.'.$scholarship->level) }}
-            @if($scholarship->deadline) · {{ __('Deadline') }}: <bdi dir=\"ltr\">{{ $scholarship->deadline->format('Y-m-d') }}</bdi>
+            @if($scholarship->deadline) · {{ __('Deadline') }}: <bdi dir="ltr">{{ $scholarship->deadline->format('Y-m-d') }}</bdi>
                 @if($scholarship->deadline->isPast())<span class="badge bad">{{ __('Closed') }}</span>@endif
             @endif</p>
         <p>@include('scholarships._covers', ['scholarship' => $scholarship])</p>

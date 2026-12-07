@@ -23,7 +23,7 @@ Laravel 13 (PHP 8.3+), MySQL in production (SQLite locally and in tests), Blade,
 | 2 | Scholarship directory with filters (country, level, field, coverage, deadline, nationality/language rules), admin CRUD | Done |
 | 3 | Per-user application tracker: status board, document checklist, deadline countdown, in-site notifications | Done |
 | 4 | Rule-based eligibility matcher, user-submitted scholarships with admin moderation queue, AR/EN polish | Done |
-| 5 | Admin dashboard charts, PDF export of checklist with QR, full expert-style test pass, deploy, README, LinkedIn post | Next |
+| 5 | Admin dashboard charts, PDF export of checklist with QR, full expert-style test pass, deploy, README, LinkedIn post | Built, audited, not deployed |
 
 ## Phase 1 data model
 

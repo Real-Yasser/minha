@@ -38,3 +38,12 @@ php artisan test
 - Role is set by the server only, never from form input.
 - Login attempts are rate limited.
 - No credentials are stored in the repo.
+
+## Deploy checklist (not deployed yet)
+
+- `APP_ENV=production`, `APP_DEBUG=false`, set `APP_URL` to the https address, generate `APP_KEY`.
+- `SESSION_SECURE_COOKIE=true` (needs HTTPS). HSTS is sent automatically on https requests.
+- Set `MINHA_ADMIN_PASSWORD` before the first seed, then change it.
+- Run migrations, `php artisan config:cache route:cache view:cache`.
+- Point the web root at `public/`. Confirm `/.env` and `/composer.json` return 404.
+- Free host limits: no cron, no mail, no outbound calls. Reminders are created on visit. There is no password reset by email.

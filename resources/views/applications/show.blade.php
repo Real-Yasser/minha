@@ -7,7 +7,7 @@
     <h1>{{ $s->title() }}</h1>
     <p><a href="{{ route('scholarships.show', $s) }}">{{ __('Scholarship details') }}</a> ·
        <a href="{{ $s->source_url }}" target="_blank" rel="noopener noreferrer nofollow">{{ __('Official source') }}</a></p>
-    <p>{{ __('Deadline') }}: <bdi dir=\"ltr\">{{ $d?->format('Y-m-d') ?? __('Not specified') }}</bdi>
+    <p>{{ __('Deadline') }}: <bdi dir="ltr">{{ $d?->format('Y-m-d') ?? __('Not specified') }}</bdi>
         @if($days !== null)
             @if($days < 0)<span class="badge bad">{{ __('Closed') }}</span>
             @else<span class="badge {{ $days <= 7 ? 'bad' : ($days <= 30 ? 'warn' : '') }}">{{ trans_choice('{0} Today|{1} 1 day left|[2,*] :n days left', $days, ['n' => $days]) }}</span>@endif
@@ -37,6 +37,7 @@
         </li>
     @endforeach
     </ul>
+    <p><a class="btn small alt" href="{{ route('applications.print', $application) }}">{{ __('Print checklist') }}</a></p>
     <form method="POST" action="{{ route('applications.items.store', $application) }}" class="form">@csrf
         <label>{{ __('Add a document') }}<input type="text" name="label" maxlength="150" required></label>
         @error('label')<p class="error">{{ $message }}</p>@enderror
@@ -47,7 +48,7 @@
 @if($s->deadlines->isNotEmpty())
 <div class="card"><h2>{{ __('Key dates') }}</h2><ul>
 @foreach($s->deadlines as $dl)
-    <li><strong>{{ $dl->label() }}</strong>: <bdi dir=\"ltr\"><bdi dir="ltr">{{ $dl->due_on?->format('Y-m-d') ?? __('Date unknown') }}</bdi></bdi>@if($dl->due_time) <bdi dir="ltr">{{ substr($dl->due_time, 0, 5) }}@if($dl->timezone) ({{ $dl->timezone }})@endif</bdi> @endif
+    <li><strong>{{ $dl->label() }}</strong>: <bdi dir="ltr">{{ $dl->due_on?->format('Y-m-d') ?? __('Date unknown') }}</bdi>@if($dl->due_time) <bdi dir="ltr">{{ substr($dl->due_time, 0, 5) }}@if($dl->timezone) ({{ $dl->timezone }})@endif</bdi> @endif
         @if($dl->is_estimated)<span class="badge warn">{{ __('Estimated') }}</span>@endif</li>
 @endforeach</ul></div>
 @endif

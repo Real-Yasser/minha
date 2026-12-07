@@ -66,6 +66,17 @@ class ApplicationController extends Controller
         return view('applications.show', compact('application'));
     }
 
+    public function print(Application $application)
+    {
+        $this->authorize('manage', $application);
+        $application->load(['scholarship', 'checklistItems']);
+        $url = $application->scholarship->source_url;
+        $qr = (new \Endroid\QrCode\Writer\SvgWriter())->write(new \Endroid\QrCode\QrCode(data: $url, margin: 0))->getString();
+        $qr = preg_replace('/<\?xml[^>]*\?>\s*/', '', $qr);
+
+        return view('applications.print', compact('application', 'qr'));
+    }
+
     public function update(Request $request, Application $application): RedirectResponse
     {
         $this->authorize('manage', $application);

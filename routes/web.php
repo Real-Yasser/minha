@@ -14,9 +14,18 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ScholarshipController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'home')->name('home');
+Route::get('/', fn () => view('home', ['latest' => \App\Models\Scholarship::approved()->orderByDesc('last_verified_at')->limit(3)->get()]))->name('home');
+Route::get('/sitemap.xml', function () {
+    $urls = collect([url('/'), route('scholarships.index')])
+        ->merge(\App\Models\Scholarship::approved()->pluck('id')->map(fn ($id) => route('scholarships.show', $id)));
+    $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        .$urls->map(fn ($u) => '<url><loc>'.e($u).'</loc></url>')->implode('').'</urlset>';
+
+    return response($xml, 200, ['Content-Type' => 'application/xml']);
+})->name('sitemap');
 Route::get('/scholarships', [ScholarshipController::class, 'index'])->name('scholarships.index');
 Route::get('/scholarships/{scholarship}', [ScholarshipController::class, 'show'])->whereNumber('scholarship')->name('scholarships.show');
+Route::view('/privacy', 'privacy')->name('privacy');
 Route::get('/lang/{locale}', [LocaleController::class, 'update'])->name('locale');
 
 Route::middleware('guest')->group(function () {
@@ -33,6 +42,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/applications', [ApplicationController::class, 'index'])->name('applications.index');
     Route::post('/applications', [ApplicationController::class, 'store'])->name('applications.store');
     Route::get('/applications/{application}', [ApplicationController::class, 'show'])->whereNumber('application')->name('applications.show');
+    Route::get('/applications/{application}/print', [ApplicationController::class, 'print'])->whereNumber('application')->name('applications.print');
     Route::put('/applications/{application}', [ApplicationController::class, 'update'])->name('applications.update');
     Route::delete('/applications/{application}', [ApplicationController::class, 'destroy'])->name('applications.destroy');
     Route::post('/applications/{application}/items', [ApplicationController::class, 'addItem'])->name('applications.items.store');

@@ -37,6 +37,12 @@ class SubmissionController extends Controller
             'source_url' => ['required', 'url:http,https', 'max:500'],
         ]);
 
+        // Same official page already listed (any status): do not create a duplicate.
+        $norm = rtrim(strtolower($data['source_url']), '/');
+        if (Scholarship::whereRaw("lower(rtrim(source_url, '/')) = ?", [$norm])->exists()) {
+            return back()->withInput()->withErrors(['source_url' => __('This official page is already in the list or waiting for review.')]);
+        }
+
         $pending = Scholarship::where('submitted_by', $request->user()->id)->where('status', Scholarship::STATUS_PENDING)->count();
         if ($pending >= self::MAX_PENDING) {
             return back()->withInput()->withErrors(['source_url' => __('You have too many submissions waiting for review.')]);

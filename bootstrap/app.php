@@ -16,6 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias(['role' => EnsureRole::class]);
         $middleware->appendToGroup('web', SetLocale::class);
+        $middleware->appendToGroup('web', \App\Http\Middleware\NormalizeDigits::class);
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
         if (env('APP_ENV') === 'production' && env('APP_URL')) {
             $middleware->trustHosts(at: [parse_url(env('APP_URL'), PHP_URL_HOST)]);

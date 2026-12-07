@@ -64,3 +64,8 @@ details summary{cursor:pointer;margin:10px 0;min-height:24px}
 
 /* round 6: larger touch targets for checkboxes */
 input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-inline-end:6px}
+
+/* round 10: calmer listing titles (still clearly links: underline on hover and focus, green) */
+article.card h2 a{color:#0f5132;text-decoration:none}
+article.card h2 a:hover,article.card h2 a:focus-visible{text-decoration:underline}
+article.card h2{font-size:1.15rem;line-height:1.5}

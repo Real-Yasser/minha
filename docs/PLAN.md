@@ -21,14 +21,15 @@ Laravel 13 (PHP 8.3+), MySQL in production (SQLite locally and in tests), Blade,
 |---|---|---|
 | 1 | Data model, auth, roles (admin/student), AR/EN with RTL, base layout, tests | Done |
 | 2 | Scholarship directory with filters (country, level, field, coverage, deadline, nationality/language rules), admin CRUD | Done |
-| 3 | Per-user application tracker: status board, document checklist, deadline countdown, in-site notifications | Next |
-| 4 | Rule-based eligibility matcher, user-submitted scholarships with admin moderation queue, AR/EN polish | |
+| 3 | Per-user application tracker: status board, document checklist, deadline countdown, in-site notifications | Done |
+| 4 | Rule-based eligibility matcher, user-submitted scholarships with admin moderation queue, AR/EN polish | Next |
 | 5 | Admin dashboard charts, PDF export of checklist with QR, full expert-style test pass, deploy, README, LinkedIn post | |
 
 ## Phase 1 data model
 
 - `users`: name, email, password, `role` (admin|student), `locale` (ar|en). Role is never mass assignable.
-- `scholarships`: bilingual title/provider/description, country, level, field, coverage flags (tuition, stipend, housing, flights), deadline, nationality rules, language rules, `source_url`, `last_verified_at`, `status` (pending|approved|rejected), `submitted_by`.
+- `scholarships`: bilingual title/provider/description, country, level, field, funding parts `covers_*` (true = covered, false = stated not covered, null = unknown), main deadline, nationality and language rules, `source_url`, `last_verified_at`, `status`, `submitted_by`.
+- `scholarship_deadlines`: milestones per scholarship: type, label (AR/EN), date (nullable = unknown), time, IANA time zone, `is_estimated`, `depends_on_id`, note.
 - `applications`: user, scholarship, status (planned|preparing|submitted|accepted|rejected), notes. One per user and scholarship.
 - `checklist_items`: per-application document checklist.
 - `app_notifications`: in-site notifications (bilingual text).

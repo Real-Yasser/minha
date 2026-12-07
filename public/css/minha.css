@@ -28,3 +28,13 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;b
 .btn.small{padding:4px 10px;margin:0;font-size:.85rem}.btn.alt{background:#475467}.btn.danger{background:#b42318}
 .pagination{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0}
 dl.facts dt{font-weight:700;margin-top:10px}dl.facts dd{margin:0}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:start}
+.col h2{font-size:1rem}
+a.item{display:block;text-decoration:none;color:inherit;margin-bottom:10px}
+.checklist{list-style:none;padding:0}.checklist li{display:flex;gap:8px;align-items:center;margin:6px 0}
+.done{text-decoration:line-through;color:#667085}
+textarea{width:100%}
+.col{min-width:0}
+a.item,.card h2,.card h1{overflow-wrap:anywhere}
+.container{overflow-x:hidden}
+.filters>div{display:flex;flex-direction:column;gap:4px}

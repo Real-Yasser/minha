@@ -5,5 +5,11 @@
   "level.other": "Other",
   "status.pending": "Pending",
   "status.approved": "Approved",
-  "status.rejected": "Rejected"
+  "status.rejected": "Rejected",
+  "appstatus.planned": "Planned",
+  "appstatus.preparing": "Preparing",
+  "appstatus.submitted": "Submitted",
+  "appstatus.accepted": "Accepted",
+  "appstatus.rejected": "Rejected",
+  "{0} Today|{1} 1 day left|[2,*] :n days left": "{0} Today|{1} 1 day left|[2,*] :n days left"
 }

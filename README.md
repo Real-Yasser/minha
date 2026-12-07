@@ -5,7 +5,8 @@ A bilingual (Arabic/English) scholarship directory and application tracker for P
 ## Status
 
 Phase 1 done: data model, registration and login, admin and student roles, AR/EN with RTL, tests.
-Phase 2 done: public scholarship directory with filters (search, country, level, coverage, open deadlines), detail pages with source link and last-verified date, admin CRUD and approve/reject, 4 hand-verified seed entries.
+Phase 2 done: public scholarship directory with filters (search, country, level, coverage, open deadlines), detail pages with source link and last-verified date, admin CRUD and approve/reject, 4 hand-verified seed entries. Funding parts are true/false/unknown (unknown is never shown as "no") and each listing has dated milestones (type, time zone, estimated flag, dependency).
+Phase 3 done: students track scholarships, status board, per-application document checklist, deadline countdown, in-site deadline reminders (created on visit, no cron needed).
 
 ## Stack
 

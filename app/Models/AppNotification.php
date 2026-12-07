@@ -16,6 +16,11 @@ class AppNotification extends Model
         return ['read_at' => 'datetime'];
     }
 
+    public function text(): string
+    {
+        return app()->getLocale() === 'ar' ? $this->message_ar : $this->message_en;
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

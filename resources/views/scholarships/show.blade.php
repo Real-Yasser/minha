@@ -12,13 +12,23 @@
     <dl class="facts">
         <dt>{{ __('Country') }}</dt><dd>{{ $scholarship->country }}</dd>
         <dt>{{ __('Level') }}</dt><dd>{{ __('level.'.$scholarship->level) }}@if($scholarship->field) · {{ $scholarship->field }}@endif</dd>
-        <dt>{{ __('Deadline') }}</dt><dd>{{ $scholarship->deadline?->format('Y-m-d') ?? __('Not specified') }}
+        <dt>{{ __('Deadline') }}</dt><dd><bdi dir=\"ltr\">{{ $scholarship->deadline?->format('Y-m-d') ?? __('Not specified') }}</bdi>
             @if($scholarship->deadline?->isPast())<span class="badge bad">{{ __('Closed') }}</span>@endif</dd>
         @if($scholarship->nationality_rules)<dt>{{ __('Nationality rules') }}</dt><dd>{{ $scholarship->nationality_rules }}</dd>@endif
         @if($scholarship->language_rules)<dt>{{ __('Language requirements') }}</dt><dd>{{ $scholarship->language_rules }}</dd>@endif
-        <dt>{{ __('Official source') }}</dt><dd><a href="{{ $scholarship->source_url }}" rel="noopener noreferrer nofollow" target="_blank">{{ $scholarship->source_url }}</a></dd>
-        <dt>{{ __('Last verified') }}</dt><dd>{{ $scholarship->last_verified_at?->format('Y-m-d') ?? __('Not specified') }}</dd>
+        <dt>{{ __('Official source') }}</dt><dd><a href="{{ $scholarship->source_url }}" rel="noopener noreferrer nofollow" target="_blank"><bdi dir="ltr">{{ $scholarship->source_url }}</bdi></a></dd>
+        <dt>{{ __('Last verified') }}</dt><dd><bdi dir=\"ltr\">{{ $scholarship->last_verified_at?->format('Y-m-d') ?? __('Not specified') }}</bdi></dd>
     </dl>
+    @auth
+        @unless(auth()->user()->isAdmin())
+        <form method="POST" action="{{ route('applications.store') }}">@csrf
+            <input type="hidden" name="scholarship_id" value="{{ $scholarship->id }}">
+            <button class="btn" type="submit">{{ __('Track this scholarship') }}</button>
+        </form>
+        @endunless
+    @else
+        <p><a href="{{ route('login') }}">{{ __('Log in to track this scholarship') }}</a></p>
+    @endauth
 </article>
 @if($scholarship->deadlines->isNotEmpty())
 <section class="card">
@@ -26,8 +36,8 @@
     <ul>
     @foreach($scholarship->deadlines as $d)
         <li><strong>{{ $d->label() }}</strong>:
-            {{ $d->due_on?->format('Y-m-d') ?? __('Date unknown') }}
-            @if($d->due_time){{ substr($d->due_time, 0, 5) }}@if($d->timezone) ({{ $d->timezone }})@endif @endif
+            <bdi dir=\"ltr\"><bdi dir="ltr">{{ $d->due_on?->format('Y-m-d') ?? __('Date unknown') }}</bdi></bdi>
+            @if($d->due_time)<bdi dir="ltr">{{ substr($d->due_time, 0, 5) }}@if($d->timezone) ({{ $d->timezone }})@endif</bdi> @endif
             @if($d->is_estimated)<span class="badge warn">{{ __('Estimated') }}</span>@endif
             @if($d->dependsOn)<br><small>{{ __('Depends on') }}: {{ $d->dependsOn->label() }}</small>@endif
             @if($d->note)<br><small>{{ $d->note }}</small>@endif

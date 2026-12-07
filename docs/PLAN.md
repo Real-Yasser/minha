@@ -20,8 +20,8 @@ Laravel 13 (PHP 8.3+), MySQL in production (SQLite locally and in tests), Blade,
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Data model, auth, roles (admin/student), AR/EN with RTL, base layout, tests | Done |
-| 2 | Scholarship directory with filters (country, level, field, coverage, deadline, nationality/language rules), admin CRUD | Next |
-| 3 | Per-user application tracker: status board, document checklist, deadline countdown, in-site notifications | |
+| 2 | Scholarship directory with filters (country, level, field, coverage, deadline, nationality/language rules), admin CRUD | Done |
+| 3 | Per-user application tracker: status board, document checklist, deadline countdown, in-site notifications | Next |
 | 4 | Rule-based eligibility matcher, user-submitted scholarships with admin moderation queue, AR/EN polish | |
 | 5 | Admin dashboard charts, PDF export of checklist with QR, full expert-style test pass, deploy, README, LinkedIn post | |
 

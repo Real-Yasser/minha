@@ -61,3 +61,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 body{font-family:system-ui,-apple-system,"Segoe UI","Noto Kufi Arabic","Noto Sans Arabic",Tahoma,sans-serif}
 main a:not(.btn):not(.item),.footer a{display:inline-block;min-height:24px;padding-block:2px}
 details summary{cursor:pointer;margin:10px 0;min-height:24px}
+
+/* round 6: larger touch targets for checkboxes */
+input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-inline-end:6px}

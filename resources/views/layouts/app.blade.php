@@ -46,7 +46,7 @@
             <a href="{{ route('login') }}" @if(request()->routeIs('login')) aria-current="page" @endif>{{ __('Log in') }}</a>
             <a href="{{ route('register') }}" @if(request()->routeIs('register')) aria-current="page" @endif>{{ __('Register') }}</a>
         @endauth
-        <a href="{{ route('locale', app()->getLocale() === 'ar' ? 'en' : 'ar') }}">{{ app()->getLocale() === 'ar' ? 'English' : 'العربية' }}</a>
+        <a href="{{ route('locale', app()->getLocale() === 'ar' ? 'en' : 'ar') }}" lang="{{ app()->getLocale() === 'ar' ? 'en' : 'ar' }}" hreflang="{{ app()->getLocale() === 'ar' ? 'en' : 'ar' }}">{{ app()->getLocale() === 'ar' ? 'English' : 'العربية' }}</a>
     </nav>
 </header>
 <main id="main" class="container" tabindex="-1">

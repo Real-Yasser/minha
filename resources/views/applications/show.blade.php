@@ -53,6 +53,6 @@
 @endforeach</ul></div>
 @endif
 
-<form method="POST" action="{{ route('applications.destroy', $application) }}" onsubmit="return confirm('{{ __('Stop tracking this scholarship?') }}')">@csrf @method('DELETE')
+<form method="POST" action="{{ route('applications.destroy', $application) }}" onsubmit="return confirm({{ Js::from(__('Stop tracking this scholarship?')) }})">@csrf @method('DELETE')
     <button class="btn danger" type="submit">{{ __('Stop tracking') }}</button></form>
 @endsection

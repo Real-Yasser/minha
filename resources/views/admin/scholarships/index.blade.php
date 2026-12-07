@@ -20,7 +20,7 @@
                 @if($s->status !== 'rejected')
                     <form class="inline" method="POST" action="{{ route('admin.scholarships.status', $s) }}">@csrf @method('PATCH')<input type="hidden" name="status" value="rejected"><button class="btn small alt" type="submit">{{ __('Reject') }}</button></form>
                 @endif
-                <form class="inline" method="POST" action="{{ route('admin.scholarships.destroy', $s) }}" onsubmit="return confirm('{{ __('Delete this scholarship?') }}')">@csrf @method('DELETE')<button class="btn small danger" type="submit">{{ __('Delete') }}</button></form>
+                <form class="inline" method="POST" action="{{ route('admin.scholarships.destroy', $s) }}" onsubmit="return confirm({{ Js::from(__('Delete this scholarship?')) }})">@csrf @method('DELETE')<button class="btn small danger" type="submit">{{ __('Delete') }}</button></form>
             </td>
         </tr>
     @empty

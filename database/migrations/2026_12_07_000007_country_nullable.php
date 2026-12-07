@@ -16,6 +16,8 @@ return new class extends Migration
 
     public function down(): void
     {
+        // rows with an unknown country cannot satisfy NOT NULL: use an empty string so rollback does not fail
+        \Illuminate\Support\Facades\DB::table('scholarships')->whereNull('country')->update(['country' => '']);
         Schema::table('scholarships', function (Blueprint $table) {
             $table->string('country', 80)->nullable(false)->change();
         });

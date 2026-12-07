@@ -1,0 +1,10 @@
+R1 a11y: nav label/aria-current, lang=en on Latin text, autocomplete, role alert/status. +5 tests. ~7.6
+R2 security: host header injection fixed (trusted hosts, forced APP_URL), secure cookie default, css cache-bust, htaccess caching (Apache untested). +8 tests. ~7.8
+R3 data/edge: Arabic-Indic digits in numeric/date fields (٨٥٫٥), timezone Asia/Gaza, duplicate source_url submission blocked, fuzz no 500s. +7 tests (126 total).
+R4 perf: fresh query-count audit: no N+1 on list pages, <=15 queries/page; added notifications (user_id,read_at) index. Honest: little to fix. +1 test.
+R5 SEO: robots.txt had relative Sitemap URL (fixed, now dynamic/absolute); login/register no longer Disallowed but noindex; logged-in pages noindex; sitemap lastmod; JSON-LD WebPage on listings; og:image/locale/twitter card. Not fixable locally: hreflang (locale is session based, single URL), real indexing. +4 tests (131).
+R5b: MariaDB run caught a MySQL-incompatible rtrim() in R3 duplicate check; fixed; MariaDB 131 pass.
+R6 i18n/RTL: fresh puppeteer pass EN+AR x 320px+1280px x 11 pages: no overflow, no untranslated leaks; found 5 checkbox targets 13px (fixed 22px), switcher lang/hreflang added; 24-page audit e clean. +3 tests (134).
+R7 UX: empty states + old() already worked (verified, tests added); confirm() dialogs made JS-safe (apostrophe bug class). Honest: little real change. +3 tests (137).
+R8 content/market: added /about (how we verify + FAQ, only claims the app really does), per-application .ics calendar export (estimated dates labelled, undated skipped), sitemap entry. Market fit still limited by only 7 listings. +3 tests (140).
+R9 ops: composer audit clean; secrets scan of tree+history clean; removed Laravel-Boost CLAUDE.md/AGENTS.md; seed idempotent (checked on MariaDB); FOUND 2 rollback bugs (MySQL: FK needed index before dropping unique; null country broke NOT NULL rollback; SQLite: drop index before column) all fixed, full migrate:reset works on MariaDB and SQLite; README was stale (4 listings, duplicate Tests section, secure-cookie note) rewritten; LOG_LEVEL note. +3 tests (143).

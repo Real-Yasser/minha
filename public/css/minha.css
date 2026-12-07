@@ -1,0 +1,18 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f6f7f9;color:#1d2433;line-height:1.6}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 24px;background:#0f5132;color:#fff}
+.nav a,.nav .link{color:#fff;text-decoration:none;margin-inline-start:14px;background:none;border:0;font:inherit;cursor:pointer}
+.brand{font-weight:700;margin:0!important}
+.inline{display:inline}
+.container{max-width:960px;margin:24px auto;padding:0 16px}
+.card{background:#fff;border-radius:10px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:16px}
+.form{max-width:420px;margin-inline:auto}
+.form label{display:block;margin:12px 0 4px}
+.form input[type=text],.form input[type=email],.form input[type=password]{width:100%;padding:10px;border:1px solid #c9ced6;border-radius:6px;font:inherit}
+.form .check{display:flex;gap:8px;align-items:center}
+.btn{display:inline-block;background:#0f5132;color:#fff;border:0;border-radius:6px;padding:10px 18px;font:inherit;text-decoration:none;cursor:pointer;margin-top:12px}
+.error{color:#b42318;margin:4px 0}
+.hero{text-align:center;padding:48px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.grid h2{margin:0;font-size:2rem}
+.footer{text-align:center;color:#667085;font-size:.85rem;padding:24px}

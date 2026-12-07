@@ -57,9 +57,15 @@ class Scholarship extends Model
         return $this->hasMany(Application::class);
     }
 
+    /** Not verified for 180+ days (or never): the page should say so. */
+    public function isStale(): bool
+    {
+        return $this->last_verified_at === null || $this->last_verified_at->lt(now()->subDays(180));
+    }
+
     public function countryLabel(): string
     {
-        return \App\Support\Countries::label($this->country) ?? '';
+        return \App\Support\Countries::label($this->country) ?? __('Several countries');
     }
 
     /** Title in the current app locale, falling back to the other language. */

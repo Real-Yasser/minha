@@ -47,3 +47,12 @@ php artisan test
 - Run migrations, `php artisan config:cache route:cache view:cache`.
 - Point the web root at `public/`. Confirm `/.env` and `/composer.json` return 404.
 - Free host limits: no cron, no mail, no outbound calls. Reminders are created on visit. There is no password reset by email.
+
+## Tests
+
+- `php artisan test` runs on in-memory SQLite.
+- `php artisan test -c phpunit.mysql.xml` runs the same suite on a MySQL-family server (host 127.0.0.1, port 3307, database `minha_test`, user `root`, no password). It passed on MariaDB 10.11 with all 15 tables created from the migrations.
+
+## Admin: reset a student password
+
+No email on the free host, so an admin sets it: Admin, Students, type a new password (or leave blank to generate one, shown once). Sessions of that student are revoked. Admin accounts cannot be reset this way. Students can change their own password at `/password`.

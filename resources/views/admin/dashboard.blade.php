@@ -41,5 +41,5 @@ $bars = function ($rows, $labeler) {
         <p class="muted"><small>{{ __('Listings with at least one unknown funding part') }}: {{ $unknownFunding }}</small></p>
     </section>
 </div>
-<p><a class="btn" href="{{ route('admin.scholarships.index') }}">{{ __('Manage scholarships') }}</a></p>
+<p><a class="btn" href="{{ route('admin.scholarships.index') }}">{{ __('Manage scholarships') }}</a> <a class="btn alt" href="{{ route('admin.users.index') }}">{{ __('Students') }}</a></p>
 @endsection

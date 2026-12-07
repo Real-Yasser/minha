@@ -32,6 +32,7 @@
             @if(auth()->user()->isAdmin())
                 <a href="{{ route('admin.dashboard') }}">{{ __('Admin') }}</a>
             @endif
+            <a href="{{ route('password.edit') }}">{{ __('Change password') }}</a>
             <form method="POST" action="{{ route('logout') }}" class="inline">@csrf
                 <button type="submit" class="link">{{ __('Log out') }}</button>
             </form>

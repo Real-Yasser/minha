@@ -18,7 +18,8 @@
         @if($scholarship->nationality_rules)<dt>{{ __('Nationality rules') }}</dt><dd>{{ $scholarship->nationality_rules }}</dd>@endif
         @if($scholarship->language_rules)<dt>{{ __('Language requirements') }}</dt><dd>{{ $scholarship->language_rules }}</dd>@endif
         <dt>{{ __('Official source') }}</dt><dd><a href="{{ $scholarship->source_url }}" rel="noopener noreferrer nofollow" target="_blank"><bdi dir="ltr">{{ $scholarship->source_url }}</bdi></a></dd>
-        <dt>{{ __('Last verified') }}</dt><dd><bdi dir="ltr">{{ $scholarship->last_verified_at?->format('Y-m-d') ?? __('Not specified') }}</bdi></dd>
+        <dt>{{ __('Last verified') }}</dt><dd><bdi dir="ltr">{{ $scholarship->last_verified_at?->format('Y-m-d') ?? __('Not specified') }}</bdi>
+            @if($scholarship->isStale())<span class="badge warn">{{ __('Not checked for over 6 months. Confirm on the official source.') }}</span>@endif</dd>
     </dl>
     @auth
         @unless(auth()->user()->isAdmin())
@@ -27,6 +28,13 @@
             <button class="btn" type="submit">{{ __('Track this scholarship') }}</button>
         </form>
         @endunless
+        <details class="noprint"><summary>{{ __('Report a mistake or outdated information') }}</summary>
+            <form method="POST" action="{{ route('scholarships.report', $scholarship) }}" class="form">@csrf
+                <label for="rm">{{ __('What is wrong?') }}</label>
+                <textarea id="rm" name="message" required minlength="5" maxlength="500"></textarea>
+                @error('message')<p class="error">{{ $message }}</p>@enderror
+                <button class="btn alt" type="submit">{{ __('Send report') }}</button>
+            </form></details>
     @else
         <p><a href="{{ route('login') }}">{{ __('Log in to track this scholarship') }}</a></p>
     @endauth

@@ -49,6 +49,9 @@ Route::middleware('auth')->group(function () {
     Route::patch('/applications/{application}/items/{item}', [ApplicationController::class, 'toggleItem'])->name('applications.items.toggle');
     Route::delete('/applications/{application}/items/{item}', [ApplicationController::class, 'deleteItem'])->name('applications.items.destroy');
 
+    Route::post('/scholarships/{scholarship}/report', [\App\Http\Controllers\ReportController::class, 'store'])->whereNumber('scholarship')->middleware('throttle:10,60')->name('scholarships.report');
+    Route::get('/password', [\App\Http\Controllers\PasswordController::class, 'edit'])->name('password.edit');
+    Route::put('/password', [\App\Http\Controllers\PasswordController::class, 'update'])->middleware('throttle:6,1')->name('password.update');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/matches', [MatchController::class, 'index'])->name('matches.index');
@@ -62,6 +65,8 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/', AdminDashboardController::class)->name('dashboard');
         Route::resource('scholarships', AdminScholarshipController::class)->except('show');
+        Route::get('users', [\App\Http\Controllers\Admin\UserController::class, 'index'])->name('users.index');
+        Route::post('users/{user}/password', [\App\Http\Controllers\Admin\UserController::class, 'resetPassword'])->middleware('throttle:20,1')->name('users.password');
         Route::patch('scholarships/{scholarship}/status', [AdminScholarshipController::class, 'setStatus'])->name('scholarships.status');
     });
 });

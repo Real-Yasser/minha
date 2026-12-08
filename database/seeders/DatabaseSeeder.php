@@ -15,7 +15,10 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->makeUser('Minha Admin', env('MINHA_ADMIN_EMAIL', 'admin@minha.test'), env('MINHA_ADMIN_PASSWORD'), User::ROLE_ADMIN);
-        $this->makeUser('Demo Student', env('MINHA_DEMO_EMAIL', 'student@minha.test'), env('MINHA_DEMO_PASSWORD'), User::ROLE_STUDENT);
+        // no demo student on a live site unless a demo password is set on purpose
+        if (app()->environment('local', 'testing') || env('MINHA_DEMO_PASSWORD')) {
+            $this->makeUser('Demo Student', env('MINHA_DEMO_EMAIL', 'student@minha.test'), env('MINHA_DEMO_PASSWORD'), User::ROLE_STUDENT);
+        }
         $this->call(ScholarshipSeeder::class);
     }
 

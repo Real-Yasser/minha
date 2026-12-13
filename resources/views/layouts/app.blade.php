@@ -18,15 +18,34 @@
     @if(trim($__env->yieldContent('noindex')) !== '' || auth()->check())
     <meta name="robots" content="noindex, nofollow">
     @endif
-    <meta name="theme-color" content="#0f5132">
+    <meta name="theme-color" content="#0B3D2E">
     @yield('meta')
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('favicon.svg') }}?v=2" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
     <link rel="stylesheet" href="{{ asset('css/minha.css') }}?v={{ filemtime(public_path('css/minha.css')) }}">
 </head>
 <body>
 <a class="skip" href="#main">{{ __('Skip to content') }}</a>
 <header class="nav">
-    <a class="brand" href="{{ route('home') }}">Minha | {{ __('Scholarships') }}</a>
+    <a class="brand" href="{{ route('home') }}">
+        <svg class="logo-mark" viewBox="0 0 48 48" role="img" aria-label="{{ __('Minha logo') }}" focusable="false">
+            <defs>
+                <linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#17795C"/><stop offset="1" stop-color="#082A1F"/>
+                </linearGradient>
+                <linearGradient id="logoSun" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0" stop-color="#F5B301"/><stop offset="1" stop-color="#FFD964"/>
+                </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="12" fill="url(#logoBg)"/>
+            <path d="M12.5 40V23.5C12.5 15.9 17.6 10 24 10s11.5 5.9 11.5 13.5V40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <circle class="logo-sun" cx="24" cy="21" r="5" fill="url(#logoSun)"/>
+            <path d="M19.5 40v-5.4c0-2.9 2-4.8 4.5-4.8s4.5 1.9 4.5 4.8V40Z" fill="#fff" opacity=".94"/>
+        </svg>
+        <span class="word">Minha</span><span class="brand-sub">{{ __('Scholarships') }}</span>
+    </a>
     <nav aria-label="{{ __('Main menu') }}">
         <a href="{{ route('scholarships.index') }}" @if(request()->routeIs('scholarships.index')) aria-current="page" @endif>{{ __('Scholarships') }}</a>
         @auth

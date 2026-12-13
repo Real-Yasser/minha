@@ -12,13 +12,18 @@
         <select name="level"><option value="">{{ __('All') }}</option>
             @foreach(\App\Models\Scholarship::LEVELS as $l)<option value="{{ $l }}" @selected(request('level') === $l)>{{ __('level.'.$l) }}</option>@endforeach
         </select></label>
-    <div>
-        @foreach(['tuition' => 'Tuition', 'stipend' => 'Living stipend', 'housing' => 'Housing', 'flights' => 'Flights'] as $key => $label)
-            <label><input type="checkbox" name="covers[]" value="{{ $key }}" @checked(in_array($key, (array) request('covers', [])))> {{ __($label) }}</label>
-        @endforeach
+    <div class="f-checks">
+        <span class="f-label">{{ __('Funding') }}</span>
+        <div class="checks-row">
+            @foreach(['tuition' => 'Tuition', 'stipend' => 'Living stipend', 'housing' => 'Housing', 'flights' => 'Flights'] as $key => $label)
+                <label class="chk"><input type="checkbox" name="covers[]" value="{{ $key }}" @checked(in_array($key, (array) request('covers', [])))> {{ __($label) }}</label>
+            @endforeach
+        </div>
     </div>
-    <label><input type="checkbox" name="open" value="1" @checked(request()->boolean('open'))> {{ __('Open deadlines only') }}</label>
-    <div><button class="btn" type="submit">{{ __('Filter') }}</button> <a href="{{ route('scholarships.index') }}">{{ __('Reset') }}</a></div>
+    <div class="f-foot">
+        <label class="chk"><input type="checkbox" name="open" value="1" @checked(request()->boolean('open'))> {{ __('Open deadlines only') }}</label>
+        <div class="f-actions"><button class="btn" type="submit">{{ __('Filter') }}</button> <a class="reset" href="{{ route('scholarships.index') }}">{{ __('Reset') }}</a></div>
+    </div>
 </form>
 
 @forelse($scholarships as $scholarship)
